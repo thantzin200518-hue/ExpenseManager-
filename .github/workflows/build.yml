@@ -6,6 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o ExpenseManager.zip
+      - run: | 
+          mkdir -p ExpenseManager/app/src/main/res/drawable-nodpi
+          cp logo.png ExpenseManager/app/src/main/res/drawable-nodpi/logo.png
+          sed -i 's#@android:drawable/sym_def_app_icon#@drawable/logo#' ExpenseManager/app/src/main/AndroidManifest.xml
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
